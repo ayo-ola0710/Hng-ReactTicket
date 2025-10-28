@@ -36,9 +36,6 @@ const TicketForm = ({ ticket, onSubmit, onCancel }) => {
 
   const handleFormSubmit = async (data) => {
     try {
-      if (!data.title || data.title.trim().length < 3) {
-        throw new Error("Title must be at least 3 characters long.");
-      }
       await onSubmit(data);
       toast.success(
         ticket ? "Ticket updated successfully!" : "Ticket created successfully!"
@@ -64,7 +61,7 @@ const TicketForm = ({ ticket, onSubmit, onCancel }) => {
         <input
           type="text"
           id="title"
-          {...register("title", { required: "Title is required" })}
+          {...register("title")}
           className={`mt-1 block w-full rounded-md border ${
             errors.title ? "border-red-300" : "border-gray-300"
           } shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2`}
@@ -85,9 +82,16 @@ const TicketForm = ({ ticket, onSubmit, onCancel }) => {
           id="description"
           rows={4}
           {...register("description")}
-          className="mt-1 block w-full rounded-md border border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2"
+          className={`mt-1 block w-full rounded-md border ${
+            errors.description ? "border-red-300" : "border-gray-300"
+          } shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2`}
           placeholder="Add a detailed description..."
         />
+        {errors.description && (
+          <p className="mt-1 text-sm text-red-600">
+            {errors.description.message}
+          </p>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -100,7 +104,7 @@ const TicketForm = ({ ticket, onSubmit, onCancel }) => {
           </label>
           <select
             id="status"
-            {...register("status", { required: "Status is required" })}
+            {...register("status")}
             className={`mt-1 block w-full rounded-md border ${
               errors.status ? "border-red-300" : "border-gray-300"
             } bg-white py-2 px-3 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500 sm:text-sm`}

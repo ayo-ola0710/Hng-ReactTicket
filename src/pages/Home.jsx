@@ -26,7 +26,7 @@ const Home = () => {
         </div>
       </nav>
 
-      <div class="absolute top-0 left-0 w-full overflow-hidden z-0">
+      <div class="absolute top-15 md:top-0 left-0 w-full overflow-hidden z-0">
         <svg
           viewBox="0 0 1440 320"
           class="w-full h-auto"

@@ -54,7 +54,7 @@ const TicketsPage = () => {
   return (
     <div className="min-h-screen bg-gray-50 py-0 px-0">
       <header className="bg-white shadow w-full">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 sm:gap-3">
           <div className="flex items-center">
             <svg
               className="h-8 w-8 text-blue-600"
